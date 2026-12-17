@@ -383,21 +383,25 @@
             <li data-i18n="pro3">Clean, watermark-free archival A4 PDF</li>
             <li data-i18n="pro4">Offline license key (no account required)</li>
           </ul>
-          <a href="https://mailvault.lemonsqueezy.com/checkout/buy/mailvault-pro-lifetime" target="_blank" rel="noopener noreferrer" class="btn-primary" data-i18n="proCta">Unlock Pro License →</a>
+          <a href="#pricing" id="proCheckoutBtn" class="btn-primary" data-i18n="proCta">Unlock Pro License →</a>
         </div>
       </div>
     </section>
 
     <footer>
       <span>MailVault Local · 100% Local Gmail PDF &amp; Excel Exporter</span>
-      <span><a href="./privacy.html" data-i18n="navPrivacy">Privacy Policy</a></span>
+      <span>
+        <a href="./privacy.html" data-i18n="navPrivacy">Privacy Policy</a>
+        &nbsp;·&nbsp;
+        <a href="./terms.html" data-i18n="navTerms">Terms &amp; Refund Policy</a>
+      </span>
     </footer>
   </main>
 
   <script>
     const DICT = {
       en: {
-        navFeatures: 'Features', navCompare: 'Compare', navPricing: 'Pricing', navPrivacy: 'Privacy Policy',
+        navFeatures: 'Features', navCompare: 'Compare', navPricing: 'Pricing', navPrivacy: 'Privacy Policy', navTerms: 'Terms & Refund Policy',
         heroBadge: '100% Local Chrome Extension · Zero Gmail OAuth',
         heroTitle: 'Export Gmail threads & invoices to PDF and Excel without uploading a byte.',
         heroSub: 'Skip $149/yr cloud tools that demand full Gmail OAuth access. MailVault Local extracts selected emails, receipts, and multi-currency totals directly in your browser Side Panel.',
@@ -432,7 +436,7 @@
         proCta: 'Unlock Pro License →'
       },
       zh: {
-        navFeatures: '核心功能', navCompare: '对比优势', navPricing: '价格方案', navPrivacy: '隐私政策',
+        navFeatures: '核心功能', navCompare: '对比优势', navPricing: '价格方案', navPrivacy: '隐私政策', navTerms: '服务条款与退款政策',
         heroBadge: '100% 纯本地 Chrome 扩展 · 零 Gmail OAuth 权限',
         heroTitle: '浏览器本地一键导出 Gmail 邮件与发票为 PDF 和 Excel，零数据上传。',
         heroSub: '告别年费 $149+ 且需全量云端读取邮箱的 SaaS 工具。MailVault Local 直接在 Chrome 侧边栏解析已选邮件、多币种发票金额与附件目录。',
