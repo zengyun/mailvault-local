@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — MailVault Local</title>
+  <link rel="icon" type="image/png" href="./icon128.png">
+  <style>
+    :root {
+      --canvas: #F6F4EE;
+      --surface: #FFFFFF;
+      --subtle: #EFECE5;
+      --ink: #1A1A18;
+      --ink-2: #57534E;
+      --muted: #78716C;
+      --border: #DDD7CB;
+      --border-strong: #C5BEB0;
+      --emerald: #165336;
+      --emerald-soft: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --font-serif: Georgia, "Iowan Old Style", "Songti SC", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.68;
+      font-size: 15px;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .brand img { border-radius: 6px; }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--emerald);
+      text-decoration: none;
+      padding: 6px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--canvas);
+      cursor: pointer;
+    }
+    .btn-link:hover { border-color: var(--emerald); }
+    main {
+      max-width: 820px;
+      margin: 36px auto 64px;
+      padding: 0 20px;
+    }
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 40px 44px;
+    }
+    @media (max-width: 640px) {
+      .doc-card { padding: 24px 20px; }
+    }
+    .badge {
+      display: inline-block;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 2px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.2;
+      margin: 0 0 8px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--emerald);
+      margin: 28px 0 10px;
+    }
+    p, li { color: var(--ink-2); }
+    ul { padding-left: 20px; }
+    li { margin: 8px 0; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: var(--subtle);
+      padding: 2px 5px;
+      border-radius: 3px;
+      color: var(--ink);
+    }
+    .callout {
+      background: var(--emerald-soft);
+      border-left: 3px solid var(--emerald);
+      padding: 14px 16px;
+      margin: 20px 0;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./icon128.png" alt="MailVault Local" width="28" height="28">
+        <span>MailVault Local</span>
+      </a>
+      <div class="topbar-actions">
+        <a href="./index.html" class="btn-link" id="backHomeLink">← Product Home</a>
+        <button type="button" class="btn-link" id="langBtn">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article class="doc-card" id="docEn">
+      <span class="badge">100% Local · Zero Server Uploads</span>
+      <h1>Privacy Policy — MailVault Local</h1>
+      <p class="meta">Effective Date: December 17, 2026 · Chrome Manifest V3 Extension</p>
+
+      <div class="callout">
+        <strong>Summary:</strong> MailVault Local runs 100% locally inside your Chrome browser. It does not operate any backend server, does not use Google Gmail OAuth restricted scopes, and never uploads, tracks, or shares your emails.
+      </div>
+
+      <h2>1. Data Collection &amp; Local Processing</h2>
+      <ul>
+        <li><strong>Zero Server Uploads:</strong> MailVault Local parses visible Gmail DOM elements locally inside your active browser tab and Side Panel. Email subjects, senders, message bodies, attachments, and extracted invoice totals never leave your computer.</li>
+        <li><strong>No Google OAuth Scopes:</strong> MailVault Local does not request Gmail API OAuth tokens, Google Account passwords, or offline refresh tokens.</li>
+        <li><strong>Local Storage Only:</strong> Your UI language preference (<code>en</code>/<code>zh</code>), temporary print preview HTML, optional checkout link override, and Pro license key (if activated) are stored strictly in <code>chrome.storage.local</code> on your device.</li>
+        <li><strong>Offline License Verification:</strong> Pro license keys (<code>MV-PRO-XXXX-XXXX-XXXX</code>) are verified offline using a deterministic local checksum. No background license phone-home calls are made.</li>
+      </ul>
+
+      <h2>2. Chrome Permissions Explained</h2>
+      <ul>
+        <li><code>activeTab</code>, <code>scripting</code>, &amp; <code>https://mail.google.com/*</code>: Used exclusively when you open the Side Panel on <code>mail.google.com</code> and click <strong>Scan Gmail</strong> (or <strong>Expand &amp; Rescan</strong>) to read email content from the active Gmail DOM, including injecting the local scanner into already-open Gmail tabs without forcing a reload.</li>
+        <li><code>sidePanel</code>: Renders the MailVault Local filtering, invoice summary ledger, and export controls alongside Gmail.</li>
+        <li><code>storage</code>: Persists local preferences, print preview payload, and offline Pro activation state inside <code>chrome.storage.local</code>.</li>
+      </ul>
+
+      <h2>3. Data Sharing, Sale &amp; Retention</h2>
+      <ul>
+        <li>MailVault Local does not sell, rent, share, or transfer any user data to third parties, advertisers, data brokers, or AI training pipelines.</li>
+        <li>All exported archives (A4 print-ready PDF, SpreadsheetML Excel <code>.xls</code>, and UTF-8 BOM CSV) are generated directly in browser memory and saved to your local Downloads folder.</li>
+        <li>Uninstalling the extension immediately deletes all locally stored preferences from Chrome.</li>
+      </ul>
+
+      <h2>4. Third-Party Checkout</h2>
+      <p>If you choose to purchase a Pro license key via the optional external checkout link, payment processing is handled solely by the merchant-of-record platform (such as Lemon Squeezy or Creem) under their respective privacy policies. MailVault Local only validates the resulting offline license key locally inside the extension.</p>
+    </article>
+
+    <article class="doc-card hidden" id="docZh">
+      <span class="badge">100% 本地处理 · 零服务器上传</span>
+      <h1>隐私政策 — MailVault Local</h1>
+      <p class="meta">生效日期：2026 年 12 月 17 日 · Chrome Manifest V3 扩展程序</p>
+
+      <div class="callout">
+        <strong>核心承诺：</strong> MailVault Local 完全在您的 Chrome 浏览器本地运行。本扩展没有任何云端后台服务器，不申请 Google Gmail API 受限 OAuth 权限，也不会上传、追踪或共享您的任何邮件内容。
+      </div>
+
+      <h2>1. 数据采集与本地处理说明</h2>
+      <ul>
+        <li><strong>零服务器上传：</strong> MailVault Local 仅在您当前的浏览器标签页与侧边栏中解析可见的 Gmail 页面 DOM。发件人、主题、正文、附件名及提取的发票汇总金额始终保留在您的本机内存中。</li>
+        <li><strong>零 Gmail OAuth 授权：</strong> 本扩展不请求 Gmail API OAuth 令牌、Google 账号凭证或后台离线刷新权限。</li>
+        <li><strong>仅本地存储：</strong> 界面语言偏好（<code>en</code>/<code>zh</code>）、临时打印预览内容及 Pro 激活码（如已激活）仅保存在您本地设备的 <code>chrome.storage.local</code> 中。</li>
+        <li><strong>纯离线激活校验：</strong> Pro 激活码（<code>MV-PRO-XXXX-XXXX-XXXX</code>）通过本地确定性校验算法验证，不会发起任何后台联网验证请求。</li>
+      </ul>
+
+      <h2>2. 浏览器权限用途说明</h2>
+      <ul>
+        <li><code>activeTab</code>、<code>scripting</code> 与 <code>https://mail.google.com/*</code>：仅当您在 <code>mail.google.com</code> 页面主动点击「扫描 Gmail」或「展开并重扫」时，用于读取当前可见 Gmail 邮件内容（包含向已打开的 Gmail 标签页按需注入本地扫描脚本，避免强制刷新页面）。</li>
+        <li><code>sidePanel</code>：用于在 Gmail 右侧展示邮件筛选、多币种发票汇总与本地导出面板。</li>
+        <li><code>storage</code>：用于在 <code>chrome.storage.local</code> 中保存界面语言、打印预览数据及 Pro 离线激活状态。</li>
+      </ul>
+
+      <h2>3. 数据共享与保留政策</h2>
+      <ul>
+        <li>MailVault Local 不向任何第三方、广告商、数据经纪商或 AI 训练平台出售、出租或传输任何用户数据。</li>
+        <li>导出的 A4 打印归档 PDF、双工作表 Excel（<code>.xls</code>）与 UTF-8 BOM CSV 均直接在浏览器本地生成并保存至您的电脑下载目录。</li>
+        <li>卸载本扩展后，所有本地保存的配置与缓存都会随扩展数据一并移除。</li>
+      </ul>
+
+      <h2>4. 第三方收款链接</h2>
+      <p>如您点击扩展内的可选收款链接购买 Pro 激活码，支付流程完全由收款平台（如 Lemon Squeezy 或 Creem）依据其各自隐私政策独立处理。MailVault Local 仅在本地离线校验您输入的激活码。</p>
+    </article>
+
+    <footer>
+      MailVault Local · Pure-Local Chrome MV3 Extension
+    </footer>
+  </main>
+
+  <script>
+    const btn = document.getElementById('langBtn');
+    const backHomeLink = document.getElementById('backHomeLink');
+    const docEn = document.getElementById('docEn');
+    const docZh = document.getElementById('docZh');
+    let lang = 'en';
+    btn.addEventListener('click', () => {
+      lang = lang === 'en' ? 'zh' : 'en';
+      docEn.classList.toggle('hidden', lang !== 'en');
+      docZh.classList.toggle('hidden', lang !== 'zh');
+      btn.textContent = lang === 'en' ? '中文' : 'EN';
+      backHomeLink.textContent = lang === 'en' ? '← Product Home' : '← 返回产品主页';
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    });
+  </script>
+</body>
+</html>

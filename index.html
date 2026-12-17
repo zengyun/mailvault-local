@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MailVault Local — Export Gmail to PDF &amp; Excel 100% Locally</title>
+  <link rel="icon" type="image/png" href="./icon128.png">
+  <style>
+    :root {
+      --canvas: #F6F4EE;
+      --surface: #FFFFFF;
+      --subtle: #EFECE5;
+      --ink: #1A1A18;
+      --ink-2: #57534E;
+      --muted: #78716C;
+      --border: #DDD7CB;
+      --border-strong: #C5BEB0;
+      --emerald: #165336;
+      --emerald-hover: #0F3D27;
+      --emerald-soft: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --amber: #9A3412;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+      --font-serif: Georgia, "Iowan Old Style", "Songti SC", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    .nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 19px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand img { border-radius: 6px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .nav-links a {
+      color: var(--ink-2);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: var(--emerald); }
+    .lang-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--canvas);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .hero {
+      padding: 64px 0 48px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding: 40px 0 32px; }
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 2px;
+      margin-bottom: 16px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 40px;
+      line-height: 1.15;
+      margin: 0 0 16px;
+      letter-spacing: -0.015em;
+    }
+    .hero-sub {
+      font-size: 17px;
+      color: var(--ink-2);
+      margin: 0 0 26px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--emerald);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 12px 20px;
+      border-radius: 4px;
+    }
+    .btn-primary:hover { background: var(--emerald-hover); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 12px 20px;
+      border-radius: 4px;
+    }
+    .btn-secondary:hover { border-color: var(--emerald); color: var(--emerald); }
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 24px;
+    }
+    .hero-card-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .ledger-row:last-child { border-bottom: none; }
+    .mono { font-family: var(--font-mono); font-weight: 700; color: var(--emerald); }
+    section { padding: 40px 0; }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      margin: 0 0 8px;
+    }
+    .section-sub { color: var(--ink-2); margin: 0 0 24px; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 820px) { .grid-3 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 22px;
+    }
+    .card h3 {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      margin: 0 0 8px;
+    }
+    .card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+    th, td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      background: var(--subtle);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-2);
+    }
+    .win { color: var(--emerald); font-weight: 700; }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 720px) { .pricing-grid { grid-template-columns: 1fr; } }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 28px;
+    }
+    .price-card.featured {
+      border: 2px solid var(--emerald);
+    }
+    .price-amt {
+      font-family: var(--font-serif);
+      font-size: 34px;
+      font-weight: 700;
+      margin: 8px 0 14px;
+    }
+    .price-amt span { font-size: 14px; color: var(--muted); font-family: var(--font-sans); font-weight: 500; }
+    .price-card ul { padding-left: 18px; margin: 0 0 20px; color: var(--ink-2); }
+    .price-card li { margin: 6px 0; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: var(--emerald); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="./icon128.png" alt="MailVault Local" width="30" height="30">
+        <span>MailVault Local</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#compare" data-i18n="navCompare">Compare</a>
+        <a href="#pricing" data-i18n="navPricing">Pricing</a>
+        <a href="./privacy.html" data-i18n="navPrivacy">Privacy Policy</a>
+        <button type="button" class="lang-btn" id="langBtn">中文</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span><span data-i18n="heroBadge">100% Local Chrome Extension · Zero Gmail OAuth</span></div>
+        <h1 data-i18n="heroTitle">Export Gmail threads &amp; invoices to PDF and Excel without uploading a byte.</h1>
+        <p class="hero-sub" data-i18n="heroSub">Skip $149/yr cloud tools that demand full Gmail OAuth access. MailVault Local extracts selected emails, receipts, and multi-currency totals directly in your browser Side Panel.</p>
+        <div class="cta-row">
+          <a href="#pricing" class="btn-primary" data-i18n="ctaPrimary">Get MailVault Local Pro — $19 Lifetime</a>
+          <a href="./privacy.html" class="btn-secondary" data-i18n="ctaSecondary">Read Zero-Upload Privacy Policy</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div class="hero-card-title" data-i18n="cardTitle">INSTANT LOCAL ARCHIVE LEDGER</div>
+        <div class="ledger-row"><span data-i18n="row1">USD Invoices Detected</span><span class="mono">$1,842.50</span></div>
+        <div class="ledger-row"><span data-i18n="row2">EUR Invoices Detected</span><span class="mono">€418.90</span></div>
+        <div class="ledger-row"><span data-i18n="row3">CNY Invoices Detected</span><span class="mono">¥12,680.00</span></div>
+        <div class="ledger-row"><span data-i18n="row4">Server Uploads / OAuth Tokens</span><span class="mono">0 Bytes</span></div>
+      </aside>
+    </section>
+
+    <section id="features">
+      <h2 class="section-title" data-i18n="featTitle">Built for Finance, Legal, Operations &amp; Export Trade</h2>
+      <p class="section-sub" data-i18n="featSub">Clean archival outputs ready for accountants, tax audits, and client folders.</p>
+      <div class="grid-3">
+        <article class="card">
+          <h3 data-i18n="f1Title">A4 Print-Ready PDF Archive</h3>
+          <p data-i18n="f1Desc">Generates paginated A4 archives with Table of Contents, multi-currency invoice summary, message headers, and attachment index.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="f2Title">Dual-Sheet Excel (.xls) &amp; UTF-8 CSV</h3>
+          <p data-i18n="f2Desc">Exports all scanned messages in Sheet 1 plus an Invoices &amp; Currency Subtotals ledger in Sheet 2, alongside UTF-8 BOM CSV for Excel.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="f3Title">Zero Cloud Relay Privacy</h3>
+          <p data-i18n="f3Desc">Reads only the Gmail view you open in Chrome. Zero Google OAuth restricted scopes, zero remote APIs, and offline Pro key verification.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2 class="section-title" data-i18n="cmpTitle">Why Switch from Cloud Exporters?</h2>
+      <p class="section-sub" data-i18n="cmpSub">Keep your inbox out of third-party servers and eliminate surprise annual renewals.</p>
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="cCol1">Capability</th>
+            <th class="win">MailVault Local</th>
+            <th data-i18n="cCol3">Typical Cloud Exporter (e.g. cloudHQ)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-i18n="cRow1">Email Data Location</td>
+            <td class="win" data-i18n="cRow1a">100% Local Browser Memory</td>
+            <td data-i18n="cRow1b">Uploaded to vendor cloud servers</td>
+          </tr>
+          <tr>
+            <td data-i18n="cRow2">Gmail OAuth Access</td>
+            <td class="win" data-i18n="cRow2a">None Required (Active DOM only)</td>
+            <td data-i18n="cRow2b">Full Gmail Read/Write OAuth Scope</td>
+          </tr>
+          <tr>
+            <td data-i18n="cRow3">Multi-Currency Invoice Extraction</td>
+            <td class="win" data-i18n="cRow3a">Built-in (USD / EUR / GBP / CNY)</td>
+            <td data-i18n="cRow3b">Manual or paid add-on</td>
+          </tr>
+          <tr>
+            <td data-i18n="cRow4">Pricing</td>
+            <td class="win" data-i18n="cRow4a">$19 One-Time Lifetime (Free up to 5/batch)</td>
+            <td data-i18n="cRow4b">$149–$240 / year recurring subscription</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="pricing">
+      <h2 class="section-title" data-i18n="priceTitle">Simple, Transparent Pricing</h2>
+      <p class="section-sub" data-i18n="priceSub">Start free with zero account signup. Upgrade offline whenever you need unlimited batches.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <strong data-i18n="freeTier">Free Edition</strong>
+          <div class="price-amt">$0 <span data-i18n="forever">forever</span></div>
+          <ul>
+            <li data-i18n="free1">Up to 5 emails per batch export</li>
+            <li data-i18n="free2">UTF-8 BOM CSV &amp; 1-sheet Excel (.xls)</li>
+            <li data-i18n="free3">A4 PDF export (with Free Edition watermark)</li>
+            <li data-i18n="free4">100% local processing, zero OAuth</li>
+          </ul>
+          <a href="./privacy.html" class="btn-secondary" data-i18n="freeCta">Install from Chrome Web Store</a>
+        </div>
+        <div class="price-card featured">
+          <strong data-i18n="proTier">Pro Lifetime License</strong>
+          <div class="price-amt">$19 <span data-i18n="oneTime">one-time · or $5/mo</span></div>
+          <ul>
+            <li data-i18n="pro1">Unlimited emails per batch export</li>
+            <li data-i18n="pro2">Dual-sheet Excel (.xls) with Currency Subtotals</li>
+            <li data-i18n="pro3">Clean, watermark-free archival A4 PDF</li>
+            <li data-i18n="pro4">Offline license key (no account required)</li>
+          </ul>
+          <a href="https://mailvault.lemonsqueezy.com/checkout/buy/mailvault-pro-lifetime" target="_blank" rel="noopener noreferrer" class="btn-primary" data-i18n="proCta">Unlock Pro License →</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>MailVault Local · 100% Local Gmail PDF &amp; Excel Exporter</span>
+      <span><a href="./privacy.html" data-i18n="navPrivacy">Privacy Policy</a></span>
+    </footer>
+  </main>
+
+  <script>
+    const DICT = {
+      en: {
+        navFeatures: 'Features', navCompare: 'Compare', navPricing: 'Pricing', navPrivacy: 'Privacy Policy',
+        heroBadge: '100% Local Chrome Extension · Zero Gmail OAuth',
+        heroTitle: 'Export Gmail threads & invoices to PDF and Excel without uploading a byte.',
+        heroSub: 'Skip $149/yr cloud tools that demand full Gmail OAuth access. MailVault Local extracts selected emails, receipts, and multi-currency totals directly in your browser Side Panel.',
+        ctaPrimary: 'Get MailVault Local Pro — $19 Lifetime',
+        ctaSecondary: 'Read Zero-Upload Privacy Policy',
+        cardTitle: 'INSTANT LOCAL ARCHIVE LEDGER',
+        row1: 'USD Invoices Detected', row2: 'EUR Invoices Detected', row3: 'CNY Invoices Detected', row4: 'Server Uploads / OAuth Tokens',
+        featTitle: 'Built for Finance, Legal, Operations & Export Trade',
+        featSub: 'Clean archival outputs ready for accountants, tax audits, and client folders.',
+        f1Title: 'A4 Print-Ready PDF Archive',
+        f1Desc: 'Generates paginated A4 archives with Table of Contents, multi-currency invoice summary, message headers, and attachment index.',
+        f2Title: 'Dual-Sheet Excel (.xls) & UTF-8 CSV',
+        f2Desc: 'Exports all scanned messages in Sheet 1 plus an Invoices & Currency Subtotals ledger in Sheet 2, alongside UTF-8 BOM CSV for Excel.',
+        f3Title: 'Zero Cloud Relay Privacy',
+        f3Desc: 'Reads only the Gmail view you open in Chrome. Zero Google OAuth restricted scopes, zero remote APIs, and offline Pro key verification.',
+        cmpTitle: 'Why Switch from Cloud Exporters?',
+        cmpSub: 'Keep your inbox out of third-party servers and eliminate surprise annual renewals.',
+        cCol1: 'Capability', cCol3: 'Typical Cloud Exporter (e.g. cloudHQ)',
+        cRow1: 'Email Data Location', cRow1a: '100% Local Browser Memory', cRow1b: 'Uploaded to vendor cloud servers',
+        cRow2: 'Gmail OAuth Access', cRow2a: 'None Required (Active DOM only)', cRow2b: 'Full Gmail Read/Write OAuth Scope',
+        cRow3: 'Multi-Currency Invoice Extraction', cRow3a: 'Built-in (USD / EUR / GBP / CNY)', cRow3b: 'Manual or paid add-on',
+        cRow4: 'Pricing', cRow4a: '$19 One-Time Lifetime (Free up to 5/batch)', cRow4b: '$149–$240 / year recurring subscription',
+        priceTitle: 'Simple, Transparent Pricing',
+        priceSub: 'Start free with zero account signup. Upgrade offline whenever you need unlimited batches.',
+        freeTier: 'Free Edition', forever: 'forever',
+        free1: 'Up to 5 emails per batch export', free2: 'UTF-8 BOM CSV & 1-sheet Excel (.xls)',
+        free3: 'A4 PDF export (with Free Edition watermark)', free4: '100% local processing, zero OAuth',
+        freeCta: 'Install from Chrome Web Store',
+        proTier: 'Pro Lifetime License', oneTime: 'one-time · or $5/mo',
+        pro1: 'Unlimited emails per batch export', pro2: 'Dual-sheet Excel (.xls) with Currency Subtotals',
+        pro3: 'Clean, watermark-free archival A4 PDF', pro4: 'Offline license key (no account required)',
+        proCta: 'Unlock Pro License →'
+      },
+      zh: {
+        navFeatures: '核心功能', navCompare: '对比优势', navPricing: '价格方案', navPrivacy: '隐私政策',
+        heroBadge: '100% 纯本地 Chrome 扩展 · 零 Gmail OAuth 权限',
+        heroTitle: '浏览器本地一键导出 Gmail 邮件与发票为 PDF 和 Excel，零数据上传。',
+        heroSub: '告别年费 $149+ 且需全量云端读取邮箱的 SaaS 工具。MailVault Local 直接在 Chrome 侧边栏解析已选邮件、多币种发票金额与附件目录。',
+        ctaPrimary: '获取 Pro 买断版 — $19 终身使用',
+        ctaSecondary: '查看零上传隐私政策',
+        cardTitle: '实时本地发票汇总台账',
+        row1: '识别美元发票', row2: '识别欧元发票', row3: '识别人民币发票', row4: '服务器上传 / OAuth 授权',
+        featTitle: '专为财务报销、法务取证、外贸留档打造',
+        featSub: '导出文件开箱即可用于财务入账、审计归档与客户对账。',
+        f1Title: 'A4 打印级归档 PDF',
+        f1Desc: '自动生成带目录索引、多币种汇总表、邮件头元数据与附件清单的 A4 分页归档文档。',
+        f2Title: '双工作表 Excel (.xls) 与 UTF-8 CSV',
+        f2Desc: 'Sheet 1 导出全部邮件明细，Sheet 2 汇总发票及各币种小计；CSV 自带 UTF-8 BOM，Excel 打开中文无乱码。',
+        f3Title: '绝对本地隐私保障',
+        f3Desc: '仅读取当前在浏览器打开的 Gmail 页面，零 Google OAuth 受限权限，支持纯离线激活码校验。',
+        cmpTitle: '为什么替代传统云端导出插件？',
+        cmpSub: '不让邮件内容经过第三方服务器，也告别每年自动续费账单。',
+        cCol1: '对比维度', cCol3: '传统云端导出插件（如 cloudHQ）',
+        cRow1: '邮件数据流向', cRow1a: '100% 本地浏览器内存处理', cRow1b: '需上传至第三方服务器处理',
+        cRow2: 'Gmail OAuth 授权', cRow2a: '无需授权（仅解析当前页面）', cRow2b: '需申请全量邮件读写 OAuth 权限',
+        cRow3: '多币种发票提取', cRow3a: '内置 USD / EUR / GBP / CNY 识别', cRow3b: '需手动整理或额外付费',
+        cRow4: '价格模式', cRow4a: '$19 一次性买断（免费版限 5 封/次）', cRow4b: '$149–$240 / 年持续订阅扣费',
+        priceTitle: '透明简单的定价方案',
+        priceSub: '无需注册账号即可免费试用，需要大批量导出时再离线解锁 Pro。',
+        freeTier: 'Free 免费版', forever: '永久免费',
+        free1: '单次最多批量导出 5 封邮件', free2: 'UTF-8 CSV 与单工作表 Excel (.xls)',
+        free3: 'A4 PDF 导出（含免费版水印）', free4: '100% 本地运行，零 OAuth 授权',
+        freeCta: '前往 Chrome 应用商店安装',
+        proTier: 'Pro 专业版', oneTime: '买断制 · 或 $5/月',
+        pro1: '无限数量批量导出', pro2: '双工作表 Excel (.xls) + 多币种发票小计',
+        pro3: '无水印纯净 A4 归档 PDF', pro4: '纯离线激活码，无需登录账号',
+        proCta: '立即解锁 Pro →'
+      }
+    };
+
+    let lang = 'en';
+    const btn = document.getElementById('langBtn');
+    btn.addEventListener('click', () => {
+      lang = lang === 'en' ? 'zh' : 'en';
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      btn.textContent = lang === 'en' ? '中文' : 'EN';
+      for (const el of document.querySelectorAll('[data-i18n]')) {
+        const key = el.getAttribute('data-i18n');
+        if (DICT[lang][key]) el.textContent = DICT[lang][key];
+      }
+    });
+  </script>
+</body>
+</html>
