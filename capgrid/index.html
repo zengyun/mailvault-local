@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CapGrid — Fast Hours-Level Team Capacity Planner for Jira Cloud</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <style>
+    :root {
+      --canvas: #f8f7f3;
+      --surface: #ffffff;
+      --subtle: #f3f2ee;
+      --ink: #18181b;
+      --ink-2: #3f3f46;
+      --muted: #71717a;
+      --border: #e4e4e7;
+      --brand: #0052cc;
+      --brand-soft: #e9f2ff;
+      --emerald: #065f46;
+      --emerald-soft: #ecfdf5;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans SC", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .nav-links a {
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--brand); }
+    main {
+      max-width: 980px;
+      margin: 34px auto 64px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .hero, .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 40px;
+      box-shadow: 0 1px 2px rgba(24, 24, 27, 0.05);
+    }
+    @media (max-width: 680px) {
+      .hero, .section-card { padding: 24px 20px; }
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+    .pill-green {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 34px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      font-size: 16.5px;
+      color: var(--ink-2);
+      margin: 0 0 20px;
+      max-width: 760px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 21px;
+      color: var(--ink);
+    }
+    h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 780px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+    .feature-box {
+      padding: 16px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+    }
+    .feature-box p, .feature-box li {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 13.5px;
+    }
+    .feature-box ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+    .feature-box li { margin: 5px 0; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    footer {
+      max-width: 980px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: var(--brand); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./icon.svg" alt="CapGrid" width="28" height="28">
+        <span>CapGrid</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#guide">User Guide</a>
+        <a href="#security">Read-Only Trust</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="pill-row">
+        <span class="pill pill-green">Runs on Atlassian · Strictly Read-Only Jira Scopes</span>
+        <span class="pill">Jira Cloud · 0.5h Hours-Level Planning</span>
+      </div>
+      <h1>Fast Hours-Level Team Capacity Planning for Jira Cloud</h1>
+      <p class="lead">
+        Plan real work in <code>0.5h</code> increments, deduct PTO and regional holidays accurately, spot overloaded weeks instantly,
+        and rebalance teams of 100+ engineers in under 10 ms — without ever modifying or deleting your Jira issues.
+      </p>
+      <div class="grid-3">
+        <div class="feature-box">
+          <h3>0.5h Granularity</h3>
+          <p>Allocate 0.5h, 2h, 4h, or 12h per issue without forced full-day minimums or Timesheet bundles.</p>
+        </div>
+        <div class="feature-box">
+          <h3>100+ Members in &lt;10 ms</h3>
+          <p>Virtualized scrolling grid renders 100+ members across 12 weeks smoothly with zero lag.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Non-Destructive Guarantee</h3>
+          <p>Uses read-only <code>read:jira-work</code> &amp; <code>read:jira-user</code> scopes — deleting a plan row never touches Jira issues.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="features">
+      <h2>Built for Engineering Managers, Scrum Masters &amp; Delivery Leads</h2>
+      <div class="grid-2">
+        <div class="feature-box">
+          <h3>PTO, Holidays &amp; Accurate Utilization</h3>
+          <ul>
+            <li>Deduct member PTO and team holidays from weekly base capacity automatically.</li>
+            <li>Color-coded thresholds: <code>&lt;75%</code> Under, <code>75–95%</code> Optimal, <code>95–105%</code> Warning, <code>&gt;105%</code> Overloaded.</li>
+            <li>Click any member's weekly capacity badge to adjust custom base hours (e.g., 32h or 40h/week).</li>
+          </ul>
+        </div>
+        <div class="feature-box">
+          <h3>Overload Diagnostics &amp; One-Click Exports</h3>
+          <ul>
+            <li>Ranked conflict drawer highlights overloaded weeks and suggests spare capacity in the same squad.</li>
+            <li>Filter instantly by member name, Jira issue key, squad, role, or overloaded-only status.</li>
+            <li>Export clean UTF-8 BOM CSV capacity reports anytime for finance or leadership reviews.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="guide">
+      <h2>60-Second Quick Start Guide</h2>
+      <div class="grid-2">
+        <div class="feature-box">
+          <h3>1. Open CapGrid in Jira Cloud</h3>
+          <ul>
+            <li>Open any Jira project sidebar and click <strong>CapGrid Capacity</strong>, or open <strong>Apps → CapGrid Team Capacity</strong> globally.</li>
+            <li>Sync Jira issues read-only by project or JQL to hydrate team members and active tickets.</li>
+          </ul>
+        </div>
+        <div class="feature-box">
+          <h3>2. Allocate Hours &amp; Rebalance</h3>
+          <ul>
+            <li>Click any member × week cell to open the drawer, pick quick chips (<code>0.5h</code>, <code>2h</code>, <code>4h</code>), or log PTO/holidays.</li>
+            <li>Open <strong>Overload Diagnostics</strong> to jump straight to conflicting weeks and shift work to idle teammates.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="security">
+      <h2>Support &amp; Security</h2>
+      <p style="margin:0;color:var(--ink-2);">
+        CapGrid runs 100% inside Atlassian Forge with zero third-party servers, zero external network egress, and strictly read-only Jira scopes.
+        Questions or feedback? Contact <a href="mailto:zengyuncool@gmail.com">zengyuncool@gmail.com</a> (typical response within 1 business day).
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 LongDan Software · CapGrid for Jira Cloud</span>
+    <span>
+      <a href="./privacy.html">Privacy Policy</a> ·
+      <a href="./terms.html">Terms of Service</a> ·
+      <a href="mailto:zengyuncool@gmail.com">zengyuncool@gmail.com</a>
+    </span>
+  </footer>
+</body>
+</html>
