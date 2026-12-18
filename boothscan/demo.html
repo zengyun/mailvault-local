@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BoothScan Product Walkthrough &amp; Demo Video</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <style>
+    :root {
+      --canvas: #f8f7f3;
+      --surface: #ffffff;
+      --ink: #18181b;
+      --ink-2: #3f3f46;
+      --muted: #71717a;
+      --border: #e4e4e7;
+      --brand: #047857;
+      --brand-soft: #ecfdf5;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 18px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      font-size: 14px;
+    }
+    .nav-links a {
+      color: var(--ink-2);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--brand); }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--brand-soft);
+      color: var(--brand);
+      border: 1px solid #a7f3d0;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: Georgia, serif;
+      font-size: 34px;
+      line-height: 1.2;
+      margin: 0 0 12px;
+    }
+    .lead {
+      color: var(--ink-2);
+      margin: 0 0 24px;
+      max-width: 720px;
+    }
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 28px;
+    }
+    video {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      background: #141413;
+    }
+    .steps {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+    }
+    .steps h2 {
+      font-size: 18px;
+      margin: 0 0 12px;
+    }
+    .steps ol {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--ink-2);
+    }
+    .steps li + li { margin-top: 6px; }
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <img src="./icon.svg" alt="BoothScan" width="26" height="26">
+        <span>BoothScan</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./">Overview</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <span class="badge">PRODUCT SCREENCAP WALKTHROUGH · 0:41</span>
+    <h1>BoothScan End-to-End Walkthrough</h1>
+    <p class="lead">
+      See how merchants issue time-boxed 6-digit Event Passes, volunteers verify pickup pre-orders with mandatory item checklists, duplicate hand-offs are blocked automatically, and Pro ($19/mo) upgrades unlock unlimited pickups.
+    </p>
+
+    <div class="video-card">
+      <video controls playsinline preload="metadata" poster="./demo.mp4">
+        <source src="./demo.mp4" type="video/mp4">
+        Your browser does not support HTML5 video. <a href="./demo.mp4">Download demo.mp4</a>.
+      </video>
+    </div>
+
+    <section class="steps">
+      <h2>Walkthrough Chapters</h2>
+      <ol>
+        <li><span class="mono">0:00 – 0:06</span> Merchant Console KPIs, monthly pickup quota, and Free / Pro ($19/mo) billing bar.</li>
+        <li><span class="mono">0:06 – 0:15</span> Issuing a 12-hour 6-digit Volunteer Event Pass and viewing printable SVG QR pickup badges.</li>
+        <li><span class="mono">0:15 – 0:28</span> Unlocking the volunteer mobile scanner, verifying order #2001 (GREEN Ready card), checking off all 3 items, and fulfilling in Shopify.</li>
+        <li><span class="mono">0:28 – 0:34</span> Re-scanning #2001 (RED duplicate pickup blocker) and scanning #2014 (AMBER unpaid hold warning).</li>
+        <li><span class="mono">0:34 – 0:41</span> Live Merchant Console sync, billing plan upgrade, and instant volunteer pass revocation.</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>
