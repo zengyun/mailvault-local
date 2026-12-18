@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — BoothScan for Shopify</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <style>
+    :root {
+      --canvas: #f8f7f3;
+      --surface: #ffffff;
+      --ink: #18181b;
+      --ink-2: #3f3f46;
+      --muted: #71717a;
+      --border: #e4e4e7;
+      --brand: #047857;
+      --brand-soft: #ecfdf5;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans SC", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.68;
+      font-size: 15px;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 18px;
+    }
+    .btn-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--brand);
+      text-decoration: none;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+    }
+    main {
+      max-width: 820px;
+      margin: 34px auto 64px;
+      padding: 0 20px;
+    }
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 40px 44px;
+    }
+    @media (max-width: 640px) { .doc-card { padding: 24px 20px; } }
+    .badge {
+      display: inline-block;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 { font-size: 18px; color: var(--brand); margin: 26px 0 8px; }
+    p, li { color: var(--ink-2); }
+    ul { padding-left: 20px; }
+    li { margin: 7px 0; }
+    a { color: var(--brand); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./icon.svg" alt="BoothScan" width="26" height="26">
+        <span>BoothScan</span>
+      </a>
+      <a href="./index.html" class="btn-link">← Overview</a>
+    </div>
+  </header>
+
+  <main>
+    <article class="doc-card">
+      <span class="badge">Minimal Scopes · GDPR Webhooks Supported · Zero Ad Tracking</span>
+      <h1>Privacy Policy</h1>
+      <p class="meta">Effective Date: December 18, 2026 · Publisher: LongDan · Support: zengyuncool@gmail.com</p>
+
+      <h2>1. Data We Access from Shopify</h2>
+      <p>
+        BoothScan requests only the minimum Shopify Admin API scopes needed for event pickup verification:
+        <code>read_orders</code>, <code>write_fulfillments</code>, and <code>read_locations</code>.
+      </p>
+      <ul>
+        <li><strong>Order &amp; Pickup Verification</strong>: Order number, payment/fulfillment status, line items (SKU, title, variant/size, quantity), pickup location, and recipient name/email are fetched live on demand from your Shopify store to display on the pickup verification card and avoid double hand-offs.</li>
+        <li><strong>No Bulk Customer Harvesting</strong>: BoothScan does not build external marketing profiles, sell merchant/customer data, or embed third-party analytics or ad trackers.</li>
+      </ul>
+
+      <h2>2. Data Stored by BoothScan</h2>
+      <ul>
+        <li><strong>Shop Connection</strong>: Your <code>*.myshopify.com</code> domain, encrypted-in-transit OAuth access token, active billing plan, and monthly pickup counter.</li>
+        <li><strong>Event Passes &amp; Hand-Off Audit Logs</strong>: Time-boxed 6-digit volunteer PINs, booth station labels, volunteer initials, and fulfillment audit timestamps isolated strictly per merchant store.</li>
+      </ul>
+
+      <h2>3. GDPR Compliance &amp; Data Deletion</h2>
+      <p>
+        BoothScan implements Shopify's mandatory compliance webhooks (<code>customers/data_request</code>, <code>customers/redact</code>, and <code>shop/redact</code>).
+        When a merchant uninstalls BoothScan and Shopify triggers <code>shop/redact</code>, all stored shop tokens, volunteer passes, usage counters, and audit logs for that shop are permanently deleted.
+      </p>
+
+      <h2>4. Contact &amp; Data Requests</h2>
+      <p>
+        For privacy inquiries, data export, or immediate deletion requests, email
+        <a href="mailto:zengyuncool@gmail.com">zengyuncool@gmail.com</a>.
+      </p>
+    </article>
+  </main>
+</body>
+</html>

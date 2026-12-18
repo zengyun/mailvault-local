@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BoothScan — Event &amp; Pop-Up QR Pickup Fulfiller for Shopify</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <style>
+    :root {
+      --canvas: #f8f7f3;
+      --surface: #ffffff;
+      --subtle: #f3f2ee;
+      --ink: #18181b;
+      --ink-2: #3f3f46;
+      --muted: #71717a;
+      --border: #e4e4e7;
+      --brand: #047857;
+      --brand-soft: #ecfdf5;
+      --slate: #1d4ed8;
+      --slate-soft: #eff6ff;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans SC", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .nav-links a {
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--brand); }
+    main {
+      max-width: 980px;
+      margin: 34px auto 64px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .hero, .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 40px;
+      box-shadow: 0 1px 2px rgba(24, 24, 27, 0.05);
+    }
+    @media (max-width: 680px) {
+      .hero, .section-card { padding: 24px 20px; }
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+    .pill-blue {
+      background: var(--slate-soft);
+      color: var(--slate);
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 34px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      font-size: 16.5px;
+      color: var(--ink-2);
+      margin: 0 0 20px;
+      max-width: 760px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 21px;
+      color: var(--ink);
+    }
+    h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 780px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+    .feature-box {
+      padding: 16px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+    }
+    .feature-box p, .feature-box li {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 13.5px;
+    }
+    .feature-box ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+    .feature-box li { margin: 5px 0; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    footer {
+      max-width: 980px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: var(--brand); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./icon.svg" alt="BoothScan" width="28" height="28">
+        <span>BoothScan</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#workflow">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="pill-row">
+        <span class="pill">Shopify App · Zero POS Seat Cost</span>
+        <span class="pill pill-blue">Works on Any iPhone &amp; Android Browser</span>
+      </div>
+      <h1>Scan &amp; Hand Off Event Pre-Orders from Any Volunteer's Phone</h1>
+      <p class="lead">
+        BoothScan turns volunteers' mobile browsers into daylight-readable Shopify pickup stations.
+        Issue time-boxed 6-digit Event Passes without sharing Shopify Admin logins or buying Shopify POS seats.
+      </p>
+      <div class="grid-3">
+        <div class="feature-box">
+          <h3>6-Digit Volunteer PINs</h3>
+          <p>Grant scoped 4h–72h pickup scanning access per lane. Volunteers never see store revenue, customer lists, or refund controls.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Item-by-Item Checkoff</h3>
+          <p>Mandatory full-order item &amp; size checklist ensures multi-item merch orders are verified before fulfillment is confirmed.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Duplicate Pickup Lock</h3>
+          <p>Unmistakable GREEN Ready, RED Duplicate, and AMBER Unpaid/Cancelled cards plus atomic concurrency lock across lanes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="features">
+      <h2>Built for Festivals, Pop-Up Merch Tents, Races &amp; Fan Events</h2>
+      <div class="grid-2">
+        <div class="feature-box">
+          <h3>Zero Customer App Required</h3>
+          <ul>
+            <li>Attendees simply show the QR badge from their confirmation email or give their order number (e.g. <code>#2001</code>).</li>
+            <li>Built-in iOS Safari &amp; Android Chrome camera QR decoding with instant manual lookup fallback.</li>
+            <li>Fulfillment syncs live back to Shopify Admin via <code>fulfillmentCreateV2</code>.</li>
+          </ul>
+        </div>
+        <div class="feature-box">
+          <h3>Live Booth Stock &amp; Audit Trail</h3>
+          <ul>
+            <li>Monitor real-time pickup completion rate and remaining SKU/size quantities at the booth.</li>
+            <li>Track exactly which volunteer and station fulfilled each order, and revoke any PIN immediately.</li>
+            <li>Built-in bilingual (English &amp; Chinese) volunteer scanner and merchant console.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="workflow">
+      <h2>60-Second Event Setup</h2>
+      <div class="grid-2">
+        <div class="feature-box">
+          <h3>1. Merchant Console</h3>
+          <ul>
+            <li>Install BoothScan from the Shopify App Store and tag pre-order pickup orders (default: <code>event-pickup</code>).</li>
+            <li>Create time-boxed 6-digit Event Passes for each booth or tent lane and copy the shareable link.</li>
+          </ul>
+        </div>
+        <div class="feature-box">
+          <h3>2. Volunteer Mobile Scanner</h3>
+          <ul>
+            <li>Staff open the link in Safari or Chrome, enter the 6-digit PIN and their name/initials — no app download needed.</li>
+            <li>Scan attendee QR codes, check off every line item &amp; size, and tap once to confirm hand-off.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="pricing">
+      <h2>Simple Pricing &amp; Support</h2>
+      <div class="grid-2">
+        <div class="feature-box">
+          <h3>Free Plan — $0 / month</h3>
+          <p>Up to <strong>50 order pickups per month</strong> across unlimited volunteer scanners and 6-digit passes.</p>
+        </div>
+        <div class="feature-box">
+          <h3>BoothScan Pro — $19 / month</h3>
+          <p><strong>Unlimited monthly pickups</strong>, unlimited lanes, real-time SKU/size stock tracking, and full audit log. Cancel anytime.</p>
+        </div>
+      </div>
+      <p style="margin:16px 0 0;color:var(--ink-2);">
+        Questions or merchant support? Email <a href="mailto:zengyuncool@gmail.com">zengyuncool@gmail.com</a> (typical response within 1 business day).
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 LongDan Software · BoothScan for Shopify</span>
+    <span>
+      <a href="./privacy.html">Privacy Policy</a> ·
+      <a href="./terms.html">Terms of Service</a> ·
+      <a href="mailto:zengyuncool@gmail.com">zengyuncool@gmail.com</a>
+    </span>
+  </footer>
+</body>
+</html>
