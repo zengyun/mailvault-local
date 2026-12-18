@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GridForge — Calculation Tables for Jira Cloud &amp; JSM Customer Portal</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <style>
+    :root {
+      --canvas: #f4f6f9;
+      --surface: #ffffff;
+      --subtle: #f8f9fb;
+      --ink: #172b4d;
+      --ink-2: #42526e;
+      --muted: #6b778c;
+      --border: #dfe1e6;
+      --brand: #0052cc;
+      --brand-dark: #0747a6;
+      --brand-soft: #e9f2ff;
+      --emerald: #006644;
+      --emerald-soft: #e3fcef;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans SC", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .nav-links a {
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--brand); }
+    main {
+      max-width: 980px;
+      margin: 34px auto 64px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .hero, .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 40px;
+      box-shadow: 0 1px 2px rgba(9, 30, 66, 0.05);
+    }
+    @media (max-width: 680px) {
+      .hero, .section-card { padding: 24px 20px; }
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+    .pill-green {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 34px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      font-size: 16.5px;
+      color: var(--ink-2);
+      margin: 0 0 20px;
+      max-width: 760px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 21px;
+      color: var(--ink);
+    }
+    h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 780px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+    .feature-box {
+      padding: 16px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+    }
+    .feature-box p, .feature-box li {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 13.5px;
+    }
+    .feature-box ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+    .feature-box li { margin: 5px 0; }
+    code, pre {
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    .code-line {
+      display: block;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--brand);
+      word-break: break-word;
+    }
+    footer {
+      max-width: 980px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: var(--brand); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./icon.svg" alt="GridForge" width="28" height="28">
+        <span>GridForge</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#guide">User Guide</a>
+        <a href="#jql">JQL &amp; Formulas</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="pill-row">
+        <span class="pill pill-green">Runs on Atlassian · Zero External Egress</span>
+        <span class="pill">Jira Cloud &amp; Jira Service Management</span>
+      </div>
+      <h1>Structured Calculation Tables Built Natively on Atlassian Forge</h1>
+      <p class="lead">
+        Embed Excel-like calculation tables directly inside Jira issues and JSM Customer Portals.
+        Bypass legacy 128 KB property limits automatically, enforce per-column portal permissions, and query grid totals in clean JQL.
+      </p>
+      <div class="grid-3">
+        <div class="feature-box">
+          <h3>Zero 128 KB Crashes</h3>
+          <p>Payloads over 100 KB are automatically chunked across Forge Storage keys with checksum validation.</p>
+        </div>
+        <div class="feature-box">
+          <h3>JSM Customer Portal Ready</h3>
+          <p>Unlicensed external customers can fill request tables while internal approval columns stay read-only on the server.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Clean JQL Scalar Index</h3>
+          <p>Syncs readable scalar issue properties (total amount, row count, completion %) instead of raw JSON blobs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="features">
+      <h2>Spreadsheet-Grade Experience Inside Jira</h2>
+      <div class="grid-2">
+        <div class="feature-box">
+          <h3>8 Typed Columns &amp; Footer Rollups</h3>
+          <ul>
+            <li>Column types: <code>text</code>, <code>number</code>, <code>currency</code>, <code>select</code>, <code>date</code>, <code>checkbox</code>, <code>user</code>, and <code>formula</code>.</li>
+            <li>Footer summaries: <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>, <code>COUNT</code>, and <code>PERCENT_CHECKED</code>.</li>
+          </ul>
+        </div>
+        <div class="feature-box">
+          <h3>Fast Daily Editing</h3>
+          <ul>
+            <li>1.5s smart auto-save without stealing cursor focus, plus <code>Ctrl/Cmd+Z</code> undo &amp; redo.</li>
+            <li>Paste multi-row ranges directly from Excel or Google Sheets (<code>Ctrl/Cmd+V</code>).</li>
+            <li>Instant search filtering, clickable column sorting, and UTF-8 BOM CSV / Excel XML export.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="guide">
+      <h2>Quick Start &amp; Administrator Setup Guide</h2>
+      <div class="grid-2">
+        <div class="feature-box">
+          <h3>1. Using GridForge on a Jira Issue</h3>
+          <ul>
+            <li>Open any Jira issue and click <strong>Apps → GridForge Table</strong>.</li>
+            <li>Pick a schema preset (Procurement &amp; PO Line Items, IT Asset Request, QA Release Checklist, or your custom schema).</li>
+            <li>Edit cells inline, paste rows from Excel, or export to CSV / Excel XML anytime.</li>
+          </ul>
+        </div>
+        <div class="feature-box">
+          <h3>2. Configuring Custom Schemas &amp; JSM Portal Rules</h3>
+          <ul>
+            <li>Open <strong>Project settings → GridForge Table Schemas</strong>.</li>
+            <li>Add or reorder columns, define formulas, and choose footer aggregations.</li>
+            <li>Toggle <strong>Visible</strong> and <strong>Editable</strong> per column for JSM Customer Portal users.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="jql">
+      <h2>Safe Formulas &amp; JQL Filtering Examples</h2>
+      <div class="grid-2">
+        <div class="feature-box">
+          <h3>Formula Syntax (Zero <code>eval</code>)</h3>
+          <p>Reference numeric/currency column IDs using <code>+ - * / ( )</code>. Division by zero returns <code>0</code> safely.</p>
+          <code class="code-line">qty * unit_price * (1 - discount_pct / 100)</code>
+        </div>
+        <div class="feature-box">
+          <h3>Ready-to-Run JQL Queries</h3>
+          <code class="code-line">issue.property[gridforge].grid_total_amount &gt; 10000</code>
+          <code class="code-line">issue.property[gridforge].grid_completion_pct &lt; 100 AND issue.property[gridforge].grid_row_count &gt; 0</code>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="support">
+      <h2>Support &amp; Security</h2>
+      <p style="margin:0;color:var(--ink-2);">
+        GridForge runs 100% inside Atlassian Forge with zero third-party servers or external network egress.
+        Need help configuring schemas, formulas, or JSM permissions? Contact <a href="mailto:zengyuncool@gmail.com">zengyuncool@gmail.com</a> (typical response within 1 business day).
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 LongDan Software · GridForge for Jira Cloud &amp; JSM</span>
+    <span>
+      <a href="./privacy.html">Privacy Policy</a> ·
+      <a href="./terms.html">Terms of Service</a> ·
+      <a href="mailto:zengyuncool@gmail.com">zengyuncool@gmail.com</a>
+    </span>
+  </footer>
+</body>
+</html>
