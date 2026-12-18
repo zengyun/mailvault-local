@@ -172,12 +172,13 @@
         <li><strong>Zero Server Uploads:</strong> MailVault Local parses visible Gmail DOM elements locally inside your active browser tab and Side Panel. Email subjects, senders, message bodies, attachments, and extracted invoice totals never leave your computer.</li>
         <li><strong>No Google OAuth Scopes:</strong> MailVault Local does not request Gmail API OAuth tokens, Google Account passwords, or offline refresh tokens.</li>
         <li><strong>Local Storage Only:</strong> Your UI language preference (<code>en</code>/<code>zh</code>), temporary print preview HTML, optional checkout link override, and Pro license key (if activated) are stored strictly in <code>chrome.storage.local</code> on your device.</li>
-        <li><strong>Offline License Verification:</strong> Pro license keys (<code>MV-PRO-XXXX-XXXX-XXXX</code>) are verified offline using a deterministic local checksum. No background license phone-home calls are made.</li>
+        <li><strong>License Verification:</strong> Offline keys (<code>MV-PRO-XXXX-XXXX-XXXX</code>) are verified locally with zero network calls. Creem-issued Pro keys are verified solely against <code>https://api.creem.io/v1/licenses/validate</code> using only the key string — zero email or user data is ever sent.</li>
       </ul>
 
       <h2>2. Chrome Permissions Explained</h2>
       <ul>
         <li><code>activeTab</code>, <code>scripting</code>, &amp; <code>https://mail.google.com/*</code>: Used exclusively when you open the Side Panel on <code>mail.google.com</code> and click <strong>Scan Gmail</strong> (or <strong>Expand &amp; Rescan</strong>) to read email content from the active Gmail DOM, including injecting the local scanner into already-open Gmail tabs without forcing a reload.</li>
+        <li><code>https://api.creem.io/*</code>: Used solely when you enter a Creem-issued Pro license key and click <strong>Activate</strong>; only the license key string is sent for verification.</li>
         <li><code>sidePanel</code>: Renders the MailVault Local filtering, invoice summary ledger, and export controls alongside Gmail.</li>
         <li><code>storage</code>: Persists local preferences, print preview payload, and offline Pro activation state inside <code>chrome.storage.local</code>.</li>
       </ul>
@@ -208,12 +209,13 @@
         <li><strong>零服务器上传：</strong> MailVault Local 仅在您当前的浏览器标签页与侧边栏中解析可见的 Gmail 页面 DOM。发件人、主题、正文、附件名及提取的发票汇总金额始终保留在您的本机内存中。</li>
         <li><strong>零 Gmail OAuth 授权：</strong> 本扩展不请求 Gmail API OAuth 令牌、Google 账号凭证或后台离线刷新权限。</li>
         <li><strong>仅本地存储：</strong> 界面语言偏好（<code>en</code>/<code>zh</code>）、临时打印预览内容及 Pro 激活码（如已激活）仅保存在您本地设备的 <code>chrome.storage.local</code> 中。</li>
-        <li><strong>纯离线激活校验：</strong> Pro 激活码（<code>MV-PRO-XXXX-XXXX-XXXX</code>）通过本地确定性校验算法验证，不会发起任何后台联网验证请求。</li>
+        <li><strong>许可证校验：</strong> 离线激活码（<code>MV-PRO-XXXX-XXXX-XXXX</code>）纯本地校验；Creem 购买的激活码仅在您点击激活时请求 <code>https://api.creem.io/v1/licenses/validate</code> 校验密钥本身，绝不上传任何邮件或个人数据。</li>
       </ul>
 
       <h2>2. 浏览器权限用途说明</h2>
       <ul>
         <li><code>activeTab</code>、<code>scripting</code> 与 <code>https://mail.google.com/*</code>：仅当您在 <code>mail.google.com</code> 页面主动点击「扫描 Gmail」或「展开并重扫」时，用于读取当前可见 Gmail 邮件内容（包含向已打开的 Gmail 标签页按需注入本地扫描脚本，避免强制刷新页面）。</li>
+        <li><code>https://api.creem.io/*</code>：仅在您输入 Creem 购买的 Pro 激活码并点击「激活」时，用于校验该激活码状态（仅发送密钥本身）。</li>
         <li><code>sidePanel</code>：用于在 Gmail 右侧展示邮件筛选、多币种发票汇总与本地导出面板。</li>
         <li><code>storage</code>：用于在 <code>chrome.storage.local</code> 中保存界面语言、打印预览数据及 Pro 离线激活状态。</li>
       </ul>
